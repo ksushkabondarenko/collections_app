@@ -1,8 +1,7 @@
-import 'package:collection_app/collection_app.dart' as collection_app;
-import 'package:collection_app/collection_app.dart';
+import 'package:collection_app/src/linked_list.dart';
 
 void main(List<String> arguments) {
-  DoublLinkedList linkedList = DoublLinkedList.filled(4, 10);
+  LinkedList linkedList = LinkedList.filled(4, 10);
   print(linkedList.lastElement());
   print(linkedList.hashCode);
   linkedList.addAll([1, 2, 3, 5, 7, 8]);

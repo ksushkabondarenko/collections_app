@@ -15,12 +15,12 @@ class Node<T> {
   }
 }
 
-class DoublLinkedList {
+class LinkedList {
   Node? first;
   Node? last;
   int size = 0;
 
-  DoublLinkedList() {
+  LinkedList() {
     first = null;
     last = null;
   }
@@ -44,19 +44,20 @@ class DoublLinkedList {
     }
   }
 
-  static DoublLinkedList filled<T>(int length, T data) {
-    DoublLinkedList linkedList = DoublLinkedList();
+  static LinkedList filled<T>(int length, T data) {
+    LinkedList linkedList = LinkedList();
     for (int i = 0; i < length; i++) {
       linkedList.addLast(data);
     }
     return linkedList;
   }
 
-  DoublLinkedList skip(int count) {
-    DoublLinkedList linkedList = DoublLinkedList();
-    for (int i = 0; i < count; i++) {
+  LinkedList skip(int count) {
+    LinkedList linkedList = LinkedList();
+    for (int i = count; i < size; i++) {
       linkedList.addLast(elementAt(i));
     }
+    size = size - count;
     return linkedList;
   }
 
@@ -109,6 +110,7 @@ class DoublLinkedList {
     for (int i = 0; i < array.length; i++) {
       addLast(array[i]);
     }
+    size = size + array.length;
   }
 
   void removeLast() {
