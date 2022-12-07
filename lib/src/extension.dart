@@ -2,7 +2,9 @@ import 'linked_list.dart';
 import 'node.dart';
 
 extension ListExtension on LinkedList {
-  ///Prints each element of the list
+  /// EN: Prints each element of the list
+  ///
+  /// RU: Печатает каждый элемент списка.
   void printList() {
     String list = "[";
     //print(list);

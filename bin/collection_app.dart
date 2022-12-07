@@ -11,7 +11,7 @@ void main(List<String> arguments) {
   // print(linkedList.contains("j"));
   // linkedList.skip(3);
   // linkedList.addLast("r");
-  // linkedList.isEmpty();
+  linkedList.isEmpty();
   // print(linkedList.isNotEmpty());
   // linkedList.addFirst(45.889);
 
