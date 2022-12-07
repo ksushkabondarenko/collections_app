@@ -1,6 +1,7 @@
 import 'node.dart';
+import 'list.dart';
 
-class LinkedList {
+class LinkedList<T> extends IList {
   Node? first;
   Node? last;
   int size = 0;
@@ -10,9 +11,12 @@ class LinkedList {
     last = null;
   }
 
-  // DoublLinkedList call<T>(T ... data){
-  //}
+  T? operator [](int i) {
+    print("test");
+    return elementAt(i);
+  }
 
+  @override
   bool isEmpty() {
     if (size == 0) {
       return true;
@@ -21,6 +25,7 @@ class LinkedList {
     }
   }
 
+  @override
   bool isNotEmpty() {
     if (size == 0) {
       return false;
@@ -46,15 +51,69 @@ class LinkedList {
     return linkedList;
   }
 
-  T firstElement<T>() {
+  @override
+  T firstElement() {
     return first?.data;
   }
 
-  T lastElement<T>() {
+  @override
+  T lastElement() {
     return last?.data;
   }
 
-  void addFirst<T>(T data) {
+  @override
+  void clear() {
+    first = null;
+    last = null;
+    size = 0;
+  }
+
+  @override
+  bool contains(Object? element) {
+    for (int i = 0; i < size; i++) {
+      if (elementAt(i) == element) return true;
+    }
+    return false;
+  }
+
+  @override
+  void addAll(IList array) {
+    for (int i = 0; i < array.length; i++) {
+      addLast(array[i]);
+    }
+    size = size + array.length;
+  }
+
+  @override
+  void removeLast() {
+    if (first?.right == null) {
+      first = null;
+    }
+    last = last?.left;
+    last?.right = null;
+    size--;
+  }
+
+  @override
+  T? elementAt(int index) {
+    Node? current = first;
+
+    for (int i = 0; i < index; i++) {
+      if (current?.right == null) {
+        //throw Exception("Несуществующий элемент");
+        break;
+      }
+      current = current?.right;
+      //i++;
+    }
+    return current?.data;
+  }
+
+  @override
+  int get length => size;
+
+  @override
+  void addFirst(data) {
     Node newLink = Node(data);
     if (isEmpty()) {
       last = newLink;
@@ -66,13 +125,8 @@ class LinkedList {
     size++;
   }
 
-  void clear() {
-    first = null;
-    last = null;
-    size = 0;
-  }
-
-  void addLast<T>(T data) {
+  @override
+  void addLast(data) {
     Node newLink = Node(data);
     if (isEmpty()) {
       first = newLink;
@@ -84,44 +138,8 @@ class LinkedList {
     size++;
   }
 
-  bool contains(Object? element) {
-    for (int i = 0; i < size; i++) {
-      if (elementAt(i) == element) return true;
-    }
-    return false;
-  }
-
-  void addAll(List array) {
-    for (int i = 0; i < array.length; i++) {
-      addLast(array[i]);
-    }
-    size = size + array.length;
-  }
-
-  void removeLast() {
-    if (first?.right == null) {
-      first = null;
-    }
-    last = last?.left;
-    last?.right = null;
-    size--;
-  }
-
-  T elementAt<T>(int index) {
-    Node? current = first;
-
-    for (int i = 0; i < index;) {
-      if (current?.right == null) {
-        //throw Exception("Несуществующий элемент");
-        break;
-      }
-      current = current?.right;
-      i++;
-    }
-    return current?.data;
-  }
-
-  void addAfter<T>(int index, T data) {
+  @override
+  void addAfter(int index, data) {
     if (index == size - 1) {
       addLast(data);
     } else {
@@ -143,22 +161,5 @@ class LinkedList {
       current?.right = newLink;
       size++;
     }
-  }
-
-  int length() {
-    return size;
-  }
-
-  void printList() {
-    String list = "[";
-    //print(list);
-    Node? current = first;
-    while (current != null) {
-      list += '${current.data} ';
-      //print(current.data);
-      current = current.right;
-    }
-    list += ']';
-    print(list);
   }
 }

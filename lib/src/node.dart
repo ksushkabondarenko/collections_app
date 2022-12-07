@@ -1,5 +1,5 @@
 class Node<T> {
-  T data;
+  T? data;
   Node? right;
   Node? left;
 
