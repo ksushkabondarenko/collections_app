@@ -1,3 +1,7 @@
+///A specialized double-linked list of elements that extends IList.
+///
+/// Uses class [node.dart] to create [first] and [last] list nodes.
+
 import 'node.dart';
 import 'list.dart';
 
@@ -11,8 +15,9 @@ class LinkedList<T> extends IList {
     last = null;
   }
 
+  @override
   T? operator [](int i) {
-    print("test");
+    //print("test");
     return elementAt(i);
   }
 
@@ -34,6 +39,7 @@ class LinkedList<T> extends IList {
     }
   }
 
+  ///Creates a list of the given length with fill at each position.
   static LinkedList filled<T>(int length, T data) {
     LinkedList linkedList = LinkedList();
     for (int i = 0; i < length; i++) {
@@ -42,7 +48,8 @@ class LinkedList<T> extends IList {
     return linkedList;
   }
 
-  LinkedList skip(int count) {
+  @override
+  IList skip(int count) {
     LinkedList linkedList = LinkedList();
     for (int i = count; i < size; i++) {
       linkedList.addLast(elementAt(i));
