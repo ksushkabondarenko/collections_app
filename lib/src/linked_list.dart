@@ -1,6 +1,10 @@
-///A specialized double-linked list of elements that extends IList.
+/// EN: A specialized double-linked list of elements that extends IList.
 ///
-/// Uses class [node.dart] to create [first] and [last] list nodes.
+/// Uses class [node] to create [first] and [last] list nodes.
+///
+/// RU: Двусвязный список элементов, который наследуется от IList.
+///
+/// Использует класс [node] для создания узлов списка [first] и [last].
 
 import 'node.dart';
 import 'list.dart';
@@ -17,7 +21,6 @@ class LinkedList<T> extends IList {
 
   @override
   T? operator [](int i) {
-    //print("test");
     return elementAt(i);
   }
 
@@ -39,7 +42,9 @@ class LinkedList<T> extends IList {
     }
   }
 
-  ///Creates a list of the given length with fill at each position.
+  /// EN: Creates a list of the given length with fill at each position.
+  ///
+  /// RU: Создает список заданной длины с заполнением каждой позиции.
   static LinkedList filled<T>(int length, T data) {
     LinkedList linkedList = LinkedList();
     for (int i = 0; i < length; i++) {
@@ -107,11 +112,9 @@ class LinkedList<T> extends IList {
 
     for (int i = 0; i < index; i++) {
       if (current?.right == null) {
-        //throw Exception("Несуществующий элемент");
         break;
       }
       current = current?.right;
-      //i++;
     }
     return current?.data;
   }
@@ -153,7 +156,6 @@ class LinkedList<T> extends IList {
       Node? current = first;
       for (int i = 0; i < index;) {
         if (current?.right == null) {
-          //throw Exception("Несуществующий элемент");
           break;
         }
         current = current?.right;
