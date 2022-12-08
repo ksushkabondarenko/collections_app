@@ -64,12 +64,12 @@ class LinkedList<T> extends IList {
   }
 
   @override
-  T firstElement() {
+  T? firstElement() {
     return first?.data;
   }
 
   @override
-  T lastElement() {
+  T? lastElement() {
     return last?.data;
   }
 
@@ -93,7 +93,6 @@ class LinkedList<T> extends IList {
     for (int i = 0; i < array.length; i++) {
       addLast(array[i]);
     }
-    size = size + array.length;
   }
 
   @override
@@ -152,6 +151,8 @@ class LinkedList<T> extends IList {
   void addAfter(int index, data) {
     if (index == size - 1) {
       addLast(data);
+    } else if (isEmpty() == true) {
+      addFirst(data);
     } else {
       Node? current = first;
       for (int i = 0; i < index;) {
@@ -161,7 +162,6 @@ class LinkedList<T> extends IList {
         current = current?.right;
         i++;
       }
-
       Node newLink = Node(data);
       Node? nextLink = current?.right;
       newLink.right = nextLink;
