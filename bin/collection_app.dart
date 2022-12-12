@@ -17,6 +17,8 @@ void main(List<String> arguments) {
   linkedList.printList();
   linkedList.removeAt(5);
   linkedList.printList();
+  linkedList.changeAt(2, 3);
+  linkedList.printList();
   // linkedList.clear();
   // print(linkedList.contains("j"));
   // linkedList.skip(3);
@@ -37,3 +39,5 @@ void main(List<String> arguments) {
 
   // print(linkedList.runtimeType);
 }
+
+int get newMethod => 4;

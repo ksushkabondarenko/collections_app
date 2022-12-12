@@ -73,5 +73,8 @@ abstract class IList<T> {
   ///
   /// RU: Добавляет значение в список после элемента с заданным индексом, увеличивает длину списка на один.
   void addAfter(int index, T data);
+
   int get length;
+
+  void changeAt(int index, T data);
 }

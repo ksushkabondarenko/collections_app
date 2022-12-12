@@ -24,6 +24,16 @@ class LinkedList<T> extends IList {
     return elementAt(i);
   }
 
+  // @override
+  // T? operator [] =(int i) {
+  //   return elementAt(i);
+  // }
+
+  // T? operator [] =() otherCounter){
+
+  //       return Counter(this.value + otherCounter.value);
+  //   }
+
   @override
   bool isEmpty() {
     if (size == 0) {
@@ -191,5 +201,17 @@ class LinkedList<T> extends IList {
     next?.left = current?.left;
     current = null;
     size--;
+  }
+
+  @override
+  void changeAt(int index, data) {
+    Node? current = first;
+    for (int i = 0; i < index; i++) {
+      if (current?.right == null) {
+        break;
+      }
+      current = current?.right;
+    }
+    current?.data = data;
   }
 }
