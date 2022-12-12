@@ -203,5 +203,18 @@ void main() {
       final result2 = testList.elementAt(2);
       expect(result2, equals(3));
     });
+
+    test('removeAt', () {
+      LinkedList testList = LinkedList();
+      testList.addLast(5);
+      testList.addLast(6);
+      testList.addLast(7);
+      testList.removeAt(1);
+      final resultLength = testList.length;
+      expect(resultLength, equals(2));
+
+      final resultAt = testList.elementAt(1);
+      expect(resultAt, equals(7));
+    });
   });
 }

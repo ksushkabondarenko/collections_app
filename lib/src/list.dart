@@ -59,6 +59,11 @@ abstract class IList<T> {
   /// RU: Удаляет последний объект списка.
   void removeLast();
 
+  /// EN: Removes the object at position index from this list.
+  ///
+  /// RU: Удаляет элемент с индексом index.
+  void removeAt(int index);
+
   /// EN: Returns the element with this index.
   ///
   /// RU: Возвращает элемент с индексом index.

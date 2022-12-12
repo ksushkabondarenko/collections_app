@@ -171,4 +171,25 @@ class LinkedList<T> extends IList {
       size++;
     }
   }
+
+  @override
+  void removeAt(int index) {
+    Node? current = first;
+    if (index == 0) {
+      first = current?.right;
+      current?.left = null;
+    }
+    for (int i = 0; i < index; i++) {
+      if (current?.right == null) {
+        break;
+      }
+      current = current?.right;
+    }
+    Node? previous = current?.left;
+    Node? next = current?.right;
+    previous?.right = current?.right;
+    next?.left = current?.left;
+    current = null;
+    size--;
+  }
 }
